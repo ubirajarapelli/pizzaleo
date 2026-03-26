@@ -33,18 +33,18 @@ const getData = async () => {
     console.error("Error fetching offers:", error);
   }
 };
-const getDesserts = async () => {
-  try {
-    const response = await fetch(
-      "https://burgerlivery-esposito-api.onrender.com/beverage",
-    );
-    const data = await response.json();
-    // console.log("Desserts data:", data);
-    return data;
-  } catch (error) {
-    console.error("Error fetching desserts:", error);
-  }
-};
+// const getDesserts = async () => {
+//   try {
+//     const response = await fetch(
+//       "https://burgerlivery-esposito-api.onrender.com/beverage",
+//     );
+//     const data = await response.json();
+//     // console.log("Desserts data:", data);
+//     return data;
+//   } catch (error) {
+//     console.error("Error fetching desserts:", error);
+//   }
+// };
 
 type Offer = {
   id: number;
@@ -98,7 +98,7 @@ const mockUserData = {
 function Home() {
   const [openModal, setOpenModal] = useState(false);
   const [offers, setOffers] = useState<Array<Offer>>([]);
-  const [desserts, setDesserts] = useState<Array<Offer>>([]);
+  // const [desserts, setDesserts] = useState<Array<Offer>>([]);
 
   useEffect(() => {
     getData().then((data) => {
@@ -106,11 +106,11 @@ function Home() {
     });
   }, []);
 
-  useEffect(() => {
-    getDesserts().then((data) => {
-      setDesserts(data);
-    });
-  }, []);
+  // useEffect(() => {
+  //   getDesserts().then((data) => {
+  //     setDesserts(data);
+  //   });
+  // }, []);
 
   return (
     <>
